@@ -1,0 +1,618 @@
+/* --- 1. THEME VARIABLES (Restored Full Palette) --- */
+:root[data-theme="dark"] {
+    --bg-main: #0f172a;
+    --bg-panel: rgba(30, 41, 59, 0.7);
+    --bg-card: #1e293b;
+    --border: rgba(255, 255, 255, 0.1);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #10b981;
+    --danger: #ef4444;
+    --highlight: #3b82f6;
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme="light"] {
+    --bg-main: #f1f5f9;
+    --bg-panel: rgba(255, 255, 255, 0.85);
+    --bg-card: #ffffff;
+    --border: rgba(0, 0, 0, 0.1);
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --accent: #059669;
+    --danger: #dc2626;
+    --highlight: #2563eb;
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+    margin: 0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* --- 2. NAVIGATION BAR (Original Layout) --- */
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: var(--bg-panel);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    top: 0;
+    z-index: 500;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: -0.5px;
+}
+
+.status-badge {
+    font-size: 0.75rem;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--accent);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+    display: flex;
+    gap: 12px;
+    background: rgba(0,0,0,0.05);
+    padding: 4px;
+    border-radius: 8px;
+}
+
+.mode-tab {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 8px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mode-tab:hover {
+    color: var(--text-main);
+    background: rgba(255,255,255,0.05);
+}
+
+.mode-tab.active {
+    color: #fff;
+    background-color: var(--highlight);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.theme-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.theme-btn:hover {
+    background: var(--bg-card);
+    transform: rotate(15deg);
+}
+
+/* --- 3. INPUT PANEL & GRID (Preserved Logic) --- */
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.glass-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    backdrop-filter: blur(12px);
+    box-shadow: var(--glass-shadow);
+}
+
+/* --- IN STYLE.CSS --- */
+
+.input-panel {
+    margin-bottom: 24px;
+   
+    position: relative; /* Creates a stacking context */
+    z-index: 50;        /* Forces this panel (and dropdown) to sit ABOVE the dashboard */
+}
+
+.panel-header {
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+}
+
+.panel-header h3 {
+    margin: 0 0 4px 0;
+    color: var(--accent);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.panel-subtitle {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Responsive Grid for Inputs */
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 20px;
+    align-items: flex-end;
+}
+
+.input-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+/* Input Fields */
+input[type="date"],
+input[type="time"],
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--highlight);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Small Inputs (Lat/Lon/TZ) */
+.small-group input {
+    text-align: center;
+}
+
+/* --- 4. TIME NUDGERS (Restored Functionality) --- */
+.time-controls {
+    display: flex;
+    gap: 8px;
+}
+
+/* Include container logic if nested in HTML */
+.nudge-group {
+    display: flex;
+    gap: 5px;
+}
+
+.nudge-btn {
+    flex: 1;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.nudge-btn:hover {
+    background: var(--border);
+    color: var(--text-main);
+    transform: translateY(-1px);
+}
+
+/* --- 5. SEARCH RESULTS (Improved) --- */
+
+
+.dropdown-results {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    min-width: 300px;           /* FIX: Makes it wide enough to read */
+    background: var(--bg-card);
+    border: 1px solid var(--highlight);
+    border-radius: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+    z-index: 100;               /* Keeps it above other input fields */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    display: none;              /* Hidden by default, toggled by JS */
+}
+
+.search-item {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column; /* Allows for sub-text if needed */
+    transition: background 0.15s;
+}
+
+.search-item:last-child {
+    border-bottom: none;
+}
+
+.search-item:hover {
+    background: var(--highlight);
+    color: #ffffff;
+}
+
+/* --- 6. CALCULATE BUTTON --- */
+.calc-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 800;
+    cursor: pointer;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: transform 0.1s, filter 0.2s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.calc-btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.calc-btn:active {
+    transform: translateY(1px);
+}
+
+/* --- 7. MAIN CONTENT LAYOUT --- */
+.content-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px; /* Main Area + Sidebar */
+    gap: 24px;
+}
+
+/* Tab Content Visibility */
+.tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+#tab_standard {
+    display: block; /* Default Active */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Data Tables */
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 10px;
+}
+
+.data-table th {
+    text-align: left;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+    padding: 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.data-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* --- 8. TRANSIT CENTER (Detailed) --- */
+/* Timeline */
+.timeline-scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+    scrollbar-width: thin;
+}
+
+.time-segment {
+    min-width: 110px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    cursor: pointer;
+    text-align: center;
+    opacity: 0.7;
+    transition: all 0.2s;
+}
+
+.time-segment:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.time-segment.active {
+    border-color: var(--accent);
+    opacity: 1;
+    background: rgba(16, 185, 129, 0.05);
+    box-shadow: 0 0 0 2px var(--accent);
+}
+
+.time-segment .date {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.time-segment .navamsa {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Varga Grid */
+.varga-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+}
+
+.varga-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.varga-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.varga-card.is-danger {
+    border: 2px solid var(--danger);
+    background: rgba(239, 68, 68, 0.05);
+}
+
+.card-title {
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--accent);
+    font-size: 1.1rem;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin: 0 auto 8px auto;
+}
+.status-dot.status-safe { background: var(--accent); }
+.status-dot.status-danger { background: var(--danger); }
+
+.thorn-alert {
+    color: var(--danger);
+    font-size: 0.7rem;
+    font-weight: 800;
+    margin-top: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: rgba(239, 68, 68, 0.1);
+    padding: 4px;
+    border-radius: 4px;
+}
+
+/* --- 9. SIDEBAR & INSIGHTS --- */
+.mini-card {
+    margin-bottom: 24px;
+    padding: 20px;
+}
+
+.mini-card h4 {
+    margin: 0 0 12px 0;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.9rem;
+}
+
+.status-row:last-child {
+    border-bottom: none;
+}
+
+.muted {
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* --- 10. MODAL (Restored Full) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    display: none; /* JS toggles flex */
+    justify-content: center;
+    align-items: center;
+    z-index: 500;
+}
+
+.modal-card {
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    padding: 32px;
+    border-radius: 16px;
+    max-width: 450px;
+    width: 90%;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    position: relative;
+}
+
+.modal-card h2 {
+    margin-top: 0;
+    color: var(--highlight);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+}
+
+.remedy-box {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+    text-align: left;
+    border-left: 4px solid var(--accent);
+}
+
+#m-mantra {
+    display: block;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 12px;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    margin-top: 12px;
+    color: var(--accent);
+    font-weight: 700;
+    border: 1px dashed var(--border);
+}
+
+.modal-card button {
+    background: var(--border);
+    color: var(--text-main);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.modal-card button:hover {
+    background: var(--danger);
+    color: white;
+}
+
+/* LENS SELECTOR (Restored) */
+.lens-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.lens-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-right: 5px;
+}
+
+.lens-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.lens-btn:hover {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border-color: var(--highlight);
+}
+
+.lens-btn.active {
+    background: var(--highlight);
+    color: white;
+    border-color: var(--highlight);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
